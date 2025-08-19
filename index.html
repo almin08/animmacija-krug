@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animirani krug sa glow efektom</title>
+  <style>
+    /* --- POZADINA --- */
+    body {
+      margin: 0; /* nema margina */
+      height: 100vh; /* zauzima celu visinu ekrana */
+      display: flex; /* centriranje */
+      justify-content: center;
+      align-items: center;
+      background-color: #050210; /* boja pozadine */
+    }
+
+    /* --- KRUG --- */
+    .circle {
+      width: 150px; /* širina */
+      height: 150px; /* visina */
+      border-radius: 50%; /* da bude krug */
+      background: linear-gradient(45deg, #fb5dad, #55fb9f, #b97aff); /* prelaz boja */
+      position: relative;
+      animation: rotate 4s linear infinite; /* krug se rotira */
+    }
+
+    /* --- GLOW oko kruga (pseudoelement) --- */
+    .circle::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #fb5dad, #55fb9f, #b97aff);
+      filter: blur(60px); /* razlivene boje */
+      animation: pulse 2s ease-in-out infinite alternate; /* glow pulsira */
+      z-index: -1; /* da bude iza kruga */
+    }
+
+    /* --- ANIMACIJE --- */
+    /* Rotacija kruga */
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Pulsiranje glow efekta */
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Naš krug -->
+  <div class="circle"></div>
+</body>
+</html>
+
